@@ -78,9 +78,13 @@ jobs:
               - '.github/workflows/ci.yml'
               - '.rspec'
               - '.ruby-version'
+              - '.node-version'
               - 'Gemfile'
               - 'Gemfile.lock'
+              - 'package.json'
+              - 'package-lock.json'
               - 'exe/**'
+              - 'assets/**'
               - 'templates/**'
               - 'data/**'
               - 'config/nginx.example.conf'
@@ -176,11 +180,22 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.node-version'
+          cache: 'npm'
       - name: Install poppler
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Install npm packages
+        run: npm ci
       - name: Fill configs
         run: |
           cp config/profile.example.yaml config/profile.yaml
           cp config/nginx.example.conf config/nginx.conf
+      - name: Prepare compiled assets
+        run: |
+          bundle exec ruby exe/compile.rb assets copy
+          npm run build
       - name: Run specs
         run: bundle exec rspec

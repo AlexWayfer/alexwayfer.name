@@ -179,6 +179,7 @@ jobs:
         run: |
           cp config/profile.example.yaml config/profile.yaml
           cp config/nginx.example.conf config/nginx.conf
+          mkdir -p compiled
       - name: Compile PDF
         env:
           FERRUM_DEFAULT_TIMEOUT: 30

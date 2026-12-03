@@ -25,7 +25,7 @@ module Compile
 				domain = File.read("#{CONFIG_DIR}/nginx.conf").match(/^\s*server_name (.+);$/)[1]
 
 				## https://github.com/rubycdp/ferrum/issues/106
-				browser.goto "http://#{domain}"
+				browser.go_to "http://#{domain}"
 
 				browser.pdf(**pdf_options)
 

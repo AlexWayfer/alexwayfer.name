@@ -18,6 +18,7 @@ jobs:
       data-lint: ${{ steps.filter.outputs.data-lint }}
       bundle-audit: ${{ steps.filter.outputs.bundle-audit }}
       rubocop: ${{ steps.filter.outputs.rubocop }}
+      pdf: ${{ steps.filter.outputs.pdf }}
     steps:
       - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v4
@@ -73,6 +74,15 @@ jobs:
               - 'Gemfile.lock'
               - '.rubocop.yml'
               - '**.rb'
+            pdf:
+              - '.github/workflows/ci.yml'
+              - '.ruby-version'
+              - 'Gemfile'
+              - 'Gemfile.lock'
+              - 'exe/**'
+              - 'templates/pdf/**'
+              - 'config/nginx.example.conf'
+              - 'config/profile.example.yaml'
 
   remark:
     needs: changes
@@ -151,3 +161,53 @@ jobs:
         with:
           bundler-cache: true
       - run: bundle exec rubocop
+
+  pdf:
+    needs: changes
+    if: github.ref_name == 'main' || needs.changes.outputs.pdf == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Install poppler
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Fill configs
+        run: |
+          cp config/profile.example.yaml config/profile.yaml
+          cp config/nginx.example.conf config/nginx.conf
+      - name: Compile PDF
+        env:
+          FERRUM_DEFAULT_TIMEOUT: 30
+          FERRUM_PROCESS_TIMEOUT: 30
+        run: bundle exec ruby exe/compile.rb pdf
+      - name: Check the PDF text
+        run: |
+          bundle exec ruby <<'RUBY'
+          # frozen_string_literal: true
+
+          require 'date'
+          require 'open3'
+
+          pdf = 'compiled/Alexander Popov.pdf'
+          abort "PDF missing or empty: #{pdf}" unless File.size?(pdf)
+
+          text, status = Open3.capture2('pdftotext', '-layout', pdf, '-')
+          abort "pdftotext failed: #{status}" unless status.success?
+
+          normalized = text.gsub(/\s+/, ' ').strip
+          date = Date.today.strftime('%B %-d, %Y')
+          header = "This is a snapshot of the alexwayfer.name dated #{date}."
+          name = 'Alexander (Aleksandr) Popov'
+
+          missing = []
+          missing << header unless normalized.include?(header)
+          missing << name unless normalized.include?(name)
+          if missing.any?
+            warn normalized[0, 1500]
+            abort "PDF text is missing: #{missing.join(' | ')}"
+          end
+          RUBY

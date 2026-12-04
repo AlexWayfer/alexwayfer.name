@@ -103,6 +103,37 @@
       - GitHub
 
 
+- title: Chatter Labels
+
+  link: https://github.com/AlexWayfer/chatter-labels
+
+  begin_date: April 2026
+  end_date: now
+
+  description: |
+    Chrome extension for assigning custom labels to Twitch chatters.
+    Labels show in chat and in Lurkology logs, matched by Twitch user ID, including old usernames.
+    Each label can have a check script that runs in the browser on click, with the current Twitch session.
+    Assignments are stored in the user's GitHub Gist.
+    Published on the Chrome Web Store.
+
+    I built it by hand and with AI, and checked every line of the code.
+
+  technologies:
+    Front-end:
+      - JavaScript
+      - BeerCSS
+      - CodeMirror
+    Integrations:
+      - Twitch
+      - Lurkology
+      - GitHub Gists
+    Tests:
+      - Node.js test runner
+    Code management:
+      - GitHub
+
+
 - title: Stream Timer
 
   link: https://streamtimer.app/

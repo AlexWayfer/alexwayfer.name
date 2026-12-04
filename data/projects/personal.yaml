@@ -108,7 +108,7 @@
   link: https://streamtimer.app/
 
   begin_date: February 2020
-  end_date: now
+  end_date: July 2025
 
   description: |
     Application with configuring timer for streaming application,
@@ -139,7 +139,7 @@
 - title: Who2Follow
 
   begin_date: October 2019
-  end_date: now
+  end_date: October 2021
 
   description: |
     A try to create my own algorythm of follows/friends/etc. suggestions.
@@ -162,7 +162,7 @@
 - title: Stream Assistant
 
   begin_date: October 2018
-  end_date: now
+  end_date: March 2023
 
   description: |
     Bot for assisting broadcaster and moderators in stream chats.

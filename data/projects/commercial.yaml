@@ -47,6 +47,11 @@
     I've took a part in security improvements, adding TTL and auto-rotation for tokens,
     rate limits, etc.
 
+    Projects got their own access model: roles and bindings inside a project,
+    members, filtering the project list by participation, and audits.
+
+    For cluster agents I've added bearer tokens with TTL, rotation, and revocation.
+
   technologies:
     Back-end:
       - Ruby

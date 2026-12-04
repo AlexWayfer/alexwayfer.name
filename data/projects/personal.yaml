@@ -1,3 +1,108 @@
+- title: CustomTV
+
+  link: https://github.com/AlexWayfer/CustomTV
+
+  begin_date: September 2026
+  end_date: now
+
+  description: |
+    Twitch client for Android.
+    Live streams in the Twitch player, with picture-in-picture, audio-only and background playback.
+    Chat goes over Twitch IRC.
+    Helix, GQL, EventSub and PubSub cover follows, channel events, emotes and the rest.
+    7TV, BTTV and FFZ emotes and badges update live, including 7TV paints and FFZ giant emotes.
+    Chatter Labels are kept in the user's GitHub Gist.
+
+    Login goes through Twitch's device flow, so the password never gets into the app.
+    The token is encrypted with a key from the Android Keystore.
+
+    The free edition is open source.
+    Premium is closed: past broadcasts, whispers, channel points, moderation tools, Twitch Drops,
+    StreamElements top chatters, link previews,
+    and AI chatter portraits written with the viewer's own Gemini or Groq key.
+    News and updates: <%= external_link 'Telegram', 'https://t.me/customtv_app' %>.
+
+    The project was built entirely with AI.
+    I haven't looked at or edited a single line of the code.
+    I tested it carefully, watched the architecture, and worked as the product manager.
+    The premium version is my first experience monetizing my own products.
+
+  technologies:
+    Android:
+      - Kotlin
+      - Jetpack Compose
+      - JavaScript
+      - Media3
+      - OkHttp
+    Integrations:
+      - Twitch API
+      - 7TV, BTTV, FFZ
+      - GitHub Gists
+      - StreamElements
+      - Gemini
+      - Groq
+    AI tools:
+      - Claude
+      - Codex
+      - Cursor
+      - Antigravity
+    Tests:
+      - JUnit
+      - Robolectric
+      - Espresso
+    Code management:
+      - GitHub
+
+
+- title: PreGlide
+
+  link: https://github.com/AlexWayfer/PreGlide
+
+  begin_date: October 2026
+  end_date: now
+
+  description: |
+    Android keyboard that learns how you type.
+    Russian and English layouts, glide typing of one or several words, autocorrect and a personal dictionary.
+    Next-word predictions run on the device with LiteRT, so typing stays offline.
+    The dictionaries are counted from FineWeb, FineWeb-2, Common Crawl and OpenSubtitles, with DuckDB.
+    The free version uses the network only to check GitHub for updates.
+
+    The free version is open source.
+    Premium syncs learned words with PreType on Windows through Google Drive.
+    That sync is closed source.
+
+    The project was built entirely with AI.
+    I haven't looked at or edited a single line of the code.
+    I tested it carefully, watched the architecture, and worked as the product manager.
+    The premium version is my first experience monetizing my own products.
+
+  technologies:
+    Android:
+      - Kotlin
+      - Jetpack Compose
+      - LiteRT
+    Integrations:
+      - Google Drive
+    Data:
+      - FineWeb, FineWeb-2
+      - Common Crawl
+      - OpenSubtitles
+    Dictionary building:
+      - DuckDB
+    AI tools:
+      - Claude
+      - Codex
+      - Cursor
+      - Antigravity
+    Tests:
+      - JUnit
+      - Robolectric
+      - Espresso
+    Code management:
+      - GitHub
+
+
 - title: Stream Timer
 
   link: https://streamtimer.app/
